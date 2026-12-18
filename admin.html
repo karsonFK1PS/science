@@ -586,7 +586,7 @@
         </div>
 
         <div class="header-actions">
-          <div class="quota-pill" id="quota-pill">已投選：0 / 5 篇</div>
+          <div class="quota-pill" id="quota-pill">已投選：0 / 6 篇</div>
           <button class="icon-btn" onclick="loadCandidates()" title="重新整理最新票數">🔄 重新整理</button>
           <button class="icon-btn" onclick="handleLogout()">登出</button>
         </div>
@@ -595,7 +595,7 @@
 
     <main class="container">
       <div class="lock-banner" id="lock-banner">
-        🔒 本週投票已於週五 18:00 截止鎖定，系統將於下週一早上自動結算最高票 5 篇並電郵公布結果。
+        🔒 本週投票已於週五 18:00 截止鎖定，系統將於下週一早上自動結算最高票 6 篇並電郵公布結果。
       </div>
 
       <div class="toolbar">
@@ -830,7 +830,7 @@
           btnText = "🔒 投票已截止";
           btnDisabled = true;
         } else if (!isVotedByMe && myTotalVotes >= MAX_VOTES) {
-          btnText = "已達 5 票上限";
+          btnText = "已達 6 票上限";
           btnDisabled = true;
         }
 
@@ -855,7 +855,11 @@
             <h3 class="card-title">${escapeHtml(item.title)}</h3>
             <button class="tts-btn" onclick="speakArticle('${item.news_id}')" title="粵語朗讀測試">🔊</button>
           </div>
-
+          
+          <div style="font-size: 0.85rem; color: #64748b; margin: -4px 0 10px 0;">
+                📅 資訊收錄日期：${escapeHtml(String(item.publish_date || "").split("T")[0])}
+          </div>
+          
           <div class="card-summary">${paragraphsHtml}</div>
 
           <button class="quiz-toggle-btn" onclick="toggleQuizPreview('${item.news_id}', this)">
