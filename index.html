@@ -522,7 +522,7 @@
       containerEl.appendChild(titleRow);
 
       const metaDiv = document.createElement("div");
-      metaDiv.style.cssText = "font-size: 0.86rem; color: #64748b; margin-bottom: 10px;";
+      metaDiv.style.cssText = "font-size: 0.95rem; font-weight: 600; color: #475569; margin: 6px 0 12px 0;";
       metaDiv.innerHTML = `📅 報導日期：${article.cleanDate} ｜ 📰 來源：${escapeHtml(article.source_name || "官方科普資料庫")}`;
       containerEl.appendChild(metaDiv);
 
@@ -537,11 +537,12 @@
 
       const sourceBar = document.createElement("div");
       sourceBar.className = "source-bar";
+      sourceBar.style.cssText = "font-size: 0.98rem; font-weight: 600; color: #334155; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin: 14px 0 18px 0; padding: 10px 14px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px;";
       const srcName = article.source_name || "官方科普資料庫";
       const srcUrl = String(article.source_url || "");
       sourceBar.innerHTML = `
-        <span>📰 資訊來源：<strong>${escapeHtml(srcName)}</strong>（${article.cleanDate}）</span>
-        ${srcUrl.startsWith("http") ? `<a class="source-link" href="${srcUrl}" target="_blank" rel="noopener noreferrer">🔗 查看原文報導 ↗</a>` : ""}
+        <span>📰 資訊來源：<strong style="color:#0f172a;">${escapeHtml(srcName)}</strong> <span style="color:#0369a1; font-weight:700;">（${article.cleanDate}）</span></span>
+        ${srcUrl.startsWith("http") ? `<a class="source-link" href="${srcUrl}" target="_blank" rel="noopener noreferrer" style="font-size: 0.96rem; font-weight: 700; color: #2563eb; background: #eff6ff; padding: 4px 10px; border-radius: 8px; text-decoration: none; border: 1px solid #bfdbfe;">🔗 查看原文報導 ↗</a>` : ""}
       `;
       containerEl.appendChild(sourceBar);
 
