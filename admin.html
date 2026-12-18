@@ -843,9 +843,9 @@
                 : `<span class="tag-badge tag-normal">🔬 每日趣味科普</span>`}
             </div>
             <div class="source-info">
-              <span>📰 ${escapeHtml(item.source_name || "官方科普")}</span>
-              ${String(item.source_url || "").startsWith("http")
-                ? `<a href="${item.source_url}" target="_blank" rel="noopener noreferrer">🔗 原文報導 ↗</a>`
+                <span>📰 ${escapeHtml(item.source_name || "官方科普")} ・ 📅 ${escapeHtml(String(item.publish_date || "").split("T")[0])}</span>
+                ${String(item.source_url || "").startsWith("http") 
+                ? `<a href="${item.source_url}" target="_blank" rel="noopener noreferrer">🔗 原文報導 ↗</a>` 
                 : ""}
             </div>
           </div>
