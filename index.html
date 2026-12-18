@@ -521,6 +521,11 @@
       titleRow.appendChild(ttsBtn);
       containerEl.appendChild(titleRow);
 
+      const metaDiv = document.createElement("div");
+      metaDiv.style.cssText = "font-size: 0.86rem; color: #64748b; margin-bottom: 10px;";
+      metaDiv.innerHTML = `📅 報導日期：${article.cleanDate} ｜ 📰 來源：${escapeHtml(article.source_name || "官方科普資料庫")}`;
+      containerEl.appendChild(metaDiv);
+
       const bodyDiv = document.createElement("div");
       bodyDiv.className = "article-body";
       String(article.summary || "").split(/\n+/).filter(p => p.trim()).forEach(pText => {
